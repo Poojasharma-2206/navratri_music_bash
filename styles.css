@@ -1,0 +1,311 @@
+/* Navratri Festival Website - styles.css */
+html {
+  --bg: #0d0b0b;
+  --card: #181313;
+  --brand: #ff8c1a; /* festive orange */
+  --accent: #ffd166; /* golden */
+  --text: #f7f7f7;
+  --muted: #cfcfcf;
+  --link: #ffe08a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, Noto Sans, "Liberation Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Utility */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.section {
+  padding: 60px 0;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.btn {
+  display: inline-block;
+  background: var(--brand);
+  color: #1a1005;
+  padding: 10px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(255, 140, 26, 0.25);
+  transition: 0.2s ease;
+  outline: none;
+  border: 1px solid rgb(134, 34, 34);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(255, 140, 26, 0.35);
+}
+
+/* Header / Navbar */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(13, 11, 11, 0.8);
+  /* backdrop-filter: blur(10px); */
+  /* border-bottom: 1px solid rgba(255, 209, 102, 0.12); */
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.brand .logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--accent), var(--brand));
+  box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.25),
+    0 6px 18px rgba(255, 140, 26, 0.35);
+}
+.nav-links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.nav-links a:hover {
+  background: rgba(255, 209, 102, 0.12);
+  color: white;
+  transform: translateY(-1px);
+}
+
+
+/* Hero with background video */
+.hero {
+  position: relative;
+  height: min(72vh, 720px);
+  display: flex;
+  align-items: center;
+  color: white;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 209, 102, 0.12);
+}
+.hero video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45) saturate(1.1);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(255, 140, 26, 0.25),
+    transparent 60%
+  );
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+.hero h1 {
+  font-size: 55px;
+  margin: 0 0 10px 0;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  transition: 0.5s;
+}
+
+.hero h1:hover {
+  -webkit-text-stroke: 2px white;
+  color: transparent;
+}
+.hero p {
+  margin: 0 0 24px 0;
+  color: var(--muted);
+  font-size: clamp(14px, 2.2vw, 18px);
+}
+
+/* Cards */
+.card {
+  background: linear-gradient(180deg, #151010, #100c0c);
+  border: 1px solid rgba(255, 209, 102, 0.12);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+.card h3 {
+  margin-top: 0;
+}
+
+/* Table (Events) */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 209, 102, 0.15);
+}
+.table th,
+.table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 209, 102, 0.1);
+}
+.table thead th {
+  background: rgba(255, 209, 102, 0.12);
+  color: #fff;
+  position: sticky;
+  top: 0;
+}
+.table tr:hover td {
+  background: rgba(255, 209, 102, 0.06);
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.gallery img,
+.gallery video {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 209, 102, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.gallery img:hover,
+.gallery video:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 12px 28px rgba(255, 140, 26, 0.25);
+}
+
+/* Song grid (YouTube embeds) */
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+.song-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #120e0e;
+  border: 1px solid rgba(255, 209, 102, 0.12);
+}
+.song-card iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  border: 0;
+}
+.song-card .meta {
+  padding: 12px 14px;
+  color: var(--muted);
+}
+
+/* Audio player area */
+.audio-box {
+  border: 1px dashed rgba(255, 209, 102, 0.3);
+  border-radius: 16px;
+  padding: 16px;
+  background: #120e0e;
+}
+
+/* Forms */
+.form {
+  display: grid;
+  gap: 12px;
+  max-width: 620px;
+}
+.form input,
+.form textarea,
+.form select {
+  background: #0f0c0c;
+  color: #fff;
+  border: 1px solid rgba(255, 209, 102, 0.18);
+  border-radius: 12px;
+  padding: 12px 14px;
+  outline: none;
+}
+.form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.form button {
+  justify-self: start;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 60px;
+  border-top: 1px solid rgba(255, 209, 102, 0.12);
+  background: #0e0b0b;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0;
+  color: var(--muted);
+}
+.footer-inner a {
+  color: var(--link);
+  text-decoration: none;
+}
+.footer-inner a:hover {
+  color: #fff;
+}
+
+/* Responsive tweaks */
+@media (max-width: 680px) {
+  .nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-links {
+    justify-content: center;
+  }
+}
